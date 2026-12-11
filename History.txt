@@ -1,0 +1,625 @@
+    1  git push -u origin main 
+    2  git remote remove origin
+    3  git remote add origin https://github.com/x00221717-wq/week9
+    4  git branch -M main
+    5  git push -u origin main
+    6  ls -la 
+    7  ls -la .github/workflows/
+    8  git status
+    9  git add .github/workflows/basictests.yml
+   10  git commit -m "Add validate-data.sh and github actions workflows"
+   11  git push
+   12  nano basictests.yaml
+   13  nano basictests.yml
+   14  git add .github/workflows/basictests.yml
+   15  git commit -m "Updated basictests.yml"
+   16  nano basictests.yml
+   17  gh issue create --title "create test branch and update validation" -- label "enhancement" --assignee "@x00221717-wq"
+   18  gh issue create --title "create test branch and update validation" --label "enhancement" --assignee "@x00221717-wq"
+   19  git branch -b test
+   20  git checkout -b test
+   21  sed -i 's/15/20/' validate-data.sh
+   22  git add validate-data.sh
+   23  git commit -m "Increase max name length to 20"
+   24  git push -u origin test
+   25  history > history.txt
+   26  ls
+   27  git add history.txt
+   28  git commit -m "add cleaned lab9 history"
+   29  git push
+   30  git checkout main
+   31  git merge test
+   32  git push origin main
+   33  git pull origin main --no-rebase
+   34  git push origin main
+   35  cd year
+   36  cd databases
+   37  cd database
+   38  clear
+   39  ls
+   40  docker pull cassandra:latest
+   41  docker network create cassandra
+   42  ls
+   43  docker run --rm -d --name cassandra --hostname cassandra --network cassandra cassandra
+   44  CREATE KEYSPACE IF NOT EXISTS store WITH REPLICATION =
+   45  { 'class' : 'SimpleStrategy',; 'replication_factor' : '1'; };
+   46  CREATE TABLE IF NOT EXISTS store.shopping_cart (
+   47  );
+   48  INSERT INTO store.shopping_cart
+   49  clear
+   50  nano data.cql
+   51  docker run --rm --network cassandra -v "$(pwd)/data.cql:/scripts/data.cql" -e CQLSH_HOST=cassandra -e CQLSH_PORT=9042 -e CQLVERSION=3.4.6 nuvo/docker-cqlsh
+   52  docker run --rm -it --network \ cassandra nuvo/docker-cqlsh cqlsh cassandra \9042 --cqlversion='3.4.7'
+   53  docker run --rm -it --network cassandra nuvo/docker-cqlsh cqlsh cassandra 9042 --cqlversion='3.4.7'
+   54  docker run --name cassandra-lab -p 9042:9042 -d cassandra:latest
+   55  docker exec -it cassandra-lab cqlsh
+   56  docker ps
+   57  docker exec -it cassandra-lab cqlsh
+   58  docker ps
+   59  docker exec -it cassandra-lab cqlsh
+   60  docker logs cassandra-lab
+   61  docker exec -it cassandra-lab cqlsh
+   62  docker rm -f cassandra-lab
+   63  cd year
+   64  cd devops
+   65  ls
+   66  tar xvf doc.tar
+   67  ls
+   68  cd docker-bash
+   69  ls
+   70  docker build -t bash
+   71  docker build -t bash .
+   72  cd ..
+   73  ls
+   74  cd docker-your-bash
+   75  ls
+   76  cd ..
+   77  cd docker-bash
+   78  docker build -t bash 
+   79  docker run -t bash 
+   80  cd ..
+   81  cd docker-your-bash
+   82  docker build -t bash .
+   83  docker build -t ur-bash .
+   84  docker images
+   85  docker build -t ur-bash .
+   86  cat dockerfile
+   87  ls -l dockerfile
+   88  docker build -t ur-bash .
+   89  pwd
+   90  ls
+   91  cat urhello.sh
+   92  cat urhellow.sh
+   93  clear
+   94  docker build -t ur-bash.
+   95  docker build -t ur-bash .
+   96  docker images
+   97  ls -la
+   98  cat Dockerfile
+   99  touch Dockerfile
+  100  nano Dockerfile
+  101  docker build -t ur-bash .
+  102  docker run -t ur-bash .
+  103  nano Dockerfile
+  104  docker run -t ur-bash 
+  105  docker images
+  106  cd ..
+  107  ls
+  108  cd docker-py2test
+  109  ls
+  110  touch dockerfile
+  111  nano
+  112  nano dockerfile
+  113  docker build -t py2test .
+  114  docker run -t py2test
+  115  cd ..
+  116  cd docker-py3test
+  117  touch dockerfile
+  118  nano dockerfile
+  119  ls
+  120  nano dockerfile
+  121  docker run -t py3test
+  122  docker build -t py3test .
+  123  nano dockerfile
+  124  docker build -t py3test .
+  125  nano dockerfile
+  126  docker build -t py3test .
+  127  docker run -t py3test
+  128  ls
+  129  docker run -t py3test
+  130  docker images
+  131  nano dockerfile
+  132  docker build -t py3test .
+  133  nano dockerfile
+  134  docker build -t py3test .
+  135  docker run -t py3test
+  136  nano dockerfile
+  137  docker build -t py3test .
+  138  nano dockerfile
+  139  docker build -t py3test .
+  140  docker run -t py3test
+  141  nano dockerfile
+  142  docker run -t py3test
+  143  docker build -t py3test .
+  144  docker run -t py3test
+  145  docker ps -a
+  146  cd ..
+  147  cd year
+  148  cd devops
+  149  clear
+  150  docker pull debian:latest
+  151  docker images
+  152  cd year
+  153  cd devops
+  154  docker pull fedora:latest
+  155  ls
+  156  cd year
+  157  cd databases
+  158  ls
+  159  cd database
+  160  clear
+  161  mkdir CA2
+  162  cd CA2
+  163  clear
+  164  sudo dnf install docker -y
+  165  docker run -d --name cassandra-ca2 -p 9042:9042 cassandra:latest
+  166  docker ps
+  167  docker logs -f cassandra-ca2
+  168  docker exec -it cassandra-ca2 cqlsh
+  169  ls && docker ps
+  170  docker cp readme.txt cassandra-ca2:/tmp/readme.txt
+  171  docker exec -it icu-cassandra cqlsh -f /tmp/readme.txt
+  172  docker exec -it cassandra-ca2 cqlsh -f /tmp/readme.txt
+  173  docker exec -it icu-cassandra cqlsh -f /tmp/Readme.txt
+  174  docker exec -it cassandra-ca2 cqlsh -f /tmp/Readme.txt
+  175  docker cp Readme.txt cassandra-ca2:/tmp/Readme.txt
+  176  docker exec -it cassandra-ca2 cqlsh -f /tmp/Readme.txt
+  177  cp readme.txt icu_telemetry.NoSQL
+  178  cp Readme.txt icu_telemetry.NoSQL
+  179  ls
+  180  cd year
+  181  cd devops
+  182  clear
+  183  mkdir
+  184  mkdir lab11
+  185  cd lab11
+  186  clear
+  187  git init
+  188  ls
+  189  git clone https://github.com/x00221717-wq/Lab11.git
+  190  ls
+  191  cd lab11
+  192  cd Lab11
+  193  clear
+  194  ls
+  195  git add .
+  196  git commit -m "cicd v1"
+  197  git push
+  198  git add .
+  199  git commit -m "cicd v1"
+  200  git push
+  201  ls
+  202  pwd
+  203  ls -la
+  204  git status
+  205  git add .
+  206  git commit -m "git test"
+  207  git push
+  208  git pull
+  209  ls
+  210  git push
+  211  nano Index.html
+  212  git add .
+  213  git commit -m "cicd v1"
+  214  git push
+  215  ls
+  216  cat Index.html
+  217  ls
+  218  git status
+  219  nano Index.html
+  220  git add Index.html
+  221  git commit -m "let this dumb shit work"
+  222  git push
+  223  nano Index.html
+  224  git log --oneline -1
+  225  find . -name "*.html"
+  226  ls
+  227  clear
+  228  ls
+  229  git add .
+  230  git commit
+  231  git push
+  232  rm Index.htmal
+  233  ls
+  234  rm Index.html
+  235  ls
+  236  clear
+  237  nano index.html
+  238  ls
+  239  git add .
+  240  git commit
+  241  git commit -m
+  242  git commit -m "new commit"
+  243  git push
+  244  git pull
+  245  ls
+  246  clear
+  247  mkdir -p .github/workflows
+  248  nano .github/workflows/cicd.yml
+  249  git add .
+  250  git commit -m "cicd commit v1!
+  251  git commit -m "cicd commit v1"
+  252  git push
+  253  git pull origin main --rebase
+  254  git push
+  255  git rebase --abort
+  256  git branch
+  257  git pull origin main
+  258  git pull --no-rebase origin main
+  259  git push
+  260  git status
+  261  git add .github/workflows/cicd.yml
+  262  git add index.html
+  263  git commit -m "Resolve merge conflict"
+  264  git push origin main
+  265  git commit -m "cicd v2"
+  266  nano index.html
+  267  git add .
+  268  git commit -m "cicd v2"
+  269  git push
+  270  git commit -m "cicd-v3"
+  271  nano index.html
+  272  git add .
+  273  git commit -m "cicd v3"
+  274  git push
+  275  ls
+  276  nano hello.sh
+  277  git add .
+  278  git commit -m "new hello.sh file"
+  279  git push 
+  280  nano .github/workflows/bash-ci.yml
+  281  nano .github/workflows/cicd.yml
+  282  git add .
+  283  git commit -m "first workflow update"
+  284  git push 
+  285  nano hello.sh
+  286  git add .
+  287  git commit -m "update to hello.sh"
+  288  git push
+  289  cd year
+  290  cd database
+  291  clear
+  292  mkdir lab 10
+  293  cd lab 10
+  294  cd lab 10ls
+  295  ls
+  296  mkdir lab10
+  297  cd lab10
+  298  clear
+  299  docker run -d --name cb-lab -p 8080:8091 -p 8092-8096:8092-8096 -p 11210:11210
+  300  couchbase:latest
+  301  docker run -d --name cb-lab -p 8080:8091 -p 8092-8096:8092-8096 -p 11210:11210 couchbase:latest
+  302  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  303  clear
+  304  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U "couchbase://localhost/travel-sample?scope=inventory&collection=hotel" \-u Administrator \-P password
+  305  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  306  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u Administrator -P student$1 --scope inventory --collection hotel
+  307  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u Admin -P student$1 --scope inventory --collection hotel
+  308  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u Administrator -P student$1 --scope inventory --collection hotel
+  309  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u administrator -P student$1 --scope inventory --collection hotel
+  310  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u admin -P student$1 --scope inventory --collection hotel
+  311  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u Admin -P student$1 --scope inventory --collection hotel
+  312  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u Administrator -P student$1 --scope inventory --collection hotel
+  313  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u Admin -P student$1 --scope inventory --collection hotel
+  314  clear
+  315  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U "couchbase://localhost/travel-sample?scope=inventory&collection=hotel" -u Administrator -P student$1
+  316  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U "couchbase://localhost/travel-sample?scope=inventory&collection=hotel" -u Admin -P student$1
+  317  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U "couchbase://localhost/travel-sample?scope=inventory&collection=hotel" -u Admininistrator -P student$1
+  318  docker stop
+  319  docker ps
+  320  docker stop 2f25
+  321  docker rm 2f25
+  322  docker ps
+  323  docker run -d --name cb-lab -p 8080:8091 -p 8092-8096:8092-8096 -p 11210:11210
+  324  docker run -d --name cb-lab -p 8080:8091 -p 8092-8096:8092-8096 -p 11210:11210 couchbase:latest
+  325  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U "couchbase://localhost/travel-sample?scope=inventory&collection=hotel" -u Admin -P student$1
+  326  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U "couchbase://localhost/travel-sample?scope=inventory&collection=hotel" -u Admininistrator -P student$1
+  327  clear
+  328  docker exec -i cb-lab cbc create hotel_dublin_02 -V '{"type":"hotel","name":"Liffey View
+  329  Inn","city":"Dublin","country":"Ireland","rating":4.2,"rooms_available":15}' -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  330  docker exec -i cb-lab cbc create hotel_dublin_02 -V '{"type":"hotel","name":"Liffey View
+  331  Inn","city":"Dublin","country":"Ireland","rating":4.2,"rooms_available":15}' -U couchbase://localhost/travel-sample-u Administrator -P password --scope inventory --collection hotel
+  332  docker exec -i lab10 cbc create hotel_dublin_02 \ -V '{"type":"hotel","name":"Liffey View Inn","city":"Dublin","country":"Ireland","rating":4.2,"rooms_available":15}' \ -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  333  docker exec -i cb-lab cbc create hotel_dublin_02 \ -V '{"type":"hotel","name":"Liffey View Inn","city":"Dublin","country":"Ireland","rating":4.2,"rooms_available":15}' \ -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  334  docker exec -i cb-lab cbc create hotel_dublin_02 \ -V '{"type":"hotel","name":"Liffey View Inn","city":"Dublin","country":"Ireland","rating":4.2,"rooms_available":15}' \ -U couchbase://localhost/travel-sample -u Administrator -P student$1 --scope inventory --collection hotel
+  335  docker exec -i lab10 cbc create hotel_dublin_02 \ -V '{"type":"hotel","name":"Liffey View Inn","city":"Dublin","country":"Ireland","rating":4.2,"rooms_available":15}' \ -U couchbase://localhost/travel-sample -u Administrator -P student$1 --scope inventory --collection hotel
+  336  docker exec -i Lab10 cbc create hotel_dublin_02 \ -V '{"type":"hotel","name":"Liffey View Inn","city":"Dublin","country":"Ireland","rating":4.2,"rooms_available":15}' \ -U couchbase://localhost/travel-sample -u Administrator -P student$1 --scope inventory --collection hotel
+  337  docker exec -i Lab10 cbc create hotel_dublin_02 \ -V '{"type":"hotel","name":"Liffey View Inn","city":"Dublin","country":"Ireland","rating":4.2,"rooms_available":15}' \ -U couchbase://localhost/travel-sample -u Admin -P student$1 --scope inventory --collection hotel
+  338  docker exec -i lab10 cbc create hotel_dublin_02 \ -V '{"type":"hotel","name":"Liffey View Inn","city":"Dublin","country":"Ireland","rating":4.2,"rooms_available":15}' \ -U couchbase://localhost/travel-sample -u Administrator -P student$1 --scope inventory --collection hotel
+  339  docker ps
+  340  docker stop 0e70 
+  341  docker rm  0e70 
+  342  docker ps
+  343  docker run -d --name cb-lab -p 8080:8091 -p 8092-8096:8092-8096 -p 11210:11210 couchbase:latest
+  344  docker exec -i cb-lab cbc create hotel_dublin_02 \ -V '{"type":"hotel","name":"Liffey View Inn","city":"Dublin","country":"Ireland","rating":4.2,"rooms_available":15}' \ -U couchbase://localhost/travel-sample -u Administrator -P 123123  --scope inventory --collection hotel
+  345  docker exec -it cb-lab cbc create hotel_dublin_02 \ -V '{"type":"hotel","name":"Liffey View Inn","city":"Dublin","country":"Ireland","rating":4.2,"rooms_available":15}' \ -U couchbase://localhost/travel-sample -u Administrator -P 123123  --scope inventory --collection hotel
+  346  docker exec -it cb-lab cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u Administrator -P 123123 --scope inventory --collection hotel
+  347  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u Administrator -P 123123 --scope inventory --collection hotel
+  348  docker exec -i cb-lab cbc upsert hotel_dublin_02 \ -V '{"type":"hotel","name":"Liffey View Inn","city":"Dublin","country":"Ireland","rating":4.4,"rooms_available":12}' \ -U couchbase://localhost/travel-sample -u Administrator -P 123123 --scope inventory --collection hotel
+  349  docker exec -i cb-lab cbc create promo_dublin_flash -V '{"discount":"20%","valid_city":"Dublin"}' \ --expiry 60 \ -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  350  docker exec -i cb-lab cbc create promo_dublin_flash -V '{"discount":"20%","valid_city":"Dublin"}' --expiry 60 -U couchbase://localhost/travel-sample -u Administrator -P 123123 --scope inventory --collection hotel
+  351  docker exec -it cb-lab cbc cat promo_dublin_flash -U couchbase://localhost/travel-sample -u Administrator -P 123123 --scope inventory --
+  352  collection hotel
+  353  docker exec -it cb-lab cbc cat promo_dublin_flash -U couchbase://localhost/travel-sample -u Administrator -P 123123 --scope inventory --collection hotel
+  354  docker exec -it cb-lab cbc rm hotel_dublin_02 -U couchbase://localhost/travel-sample -u Administrator -P 123123 --scope inventory --collection hotel
+  355  docker exec -it cb-lab cbc rm hotel_dublin_02 -U couchbase://localhost/travel-sample -u Administrator -P 123123  --scope inventory --collection hotel
+  356  docker exec -it cb-lab cbc rm hotel_dublin_02 -U couchbase://localhost/travel-sample -u Administrator -P 123123 --scope inventory --collection hotel
+  357  docker exec -it cb-lab cbc rm hotel_dublin_02 -U couchbase://localhost/travel-sample -u Administrator -P 123123  --scope inventory --collection hotel
+  358  docker exec -it cb-lab cbc rm hotel_dublin_02 -U couchbase://localhost/travel-sample -u Administrator -P 123123 --scope inventory --collection hotel
+  359  docker exec -i cb-lab cbc rm hotel_dublin_02 -U couchbase://localhost/travel-sample -u Administrator -P 123123 --scope inventory --collection hotel
+  360  docker exec -it cb-lab cbc --help
+  361  docker exec -it cb-lab cbc rm hotel_dublin_02 -U couchbase://localhost/travel-sample -u Administrator -p 123123 --scope inventory --collection hotel
+  362  docker exec -it cb-lab cbc rm hotel_dublin_02 -U couchbase://localhost/travel-sample -u Administrator -P 123123 --scope inventory --collection hotel
+  363  docker exec -it cb-lab cbc rm hotel_dublin_02 -U couchbase://localhost/travel-sample -u Administrator -P 123123
+  364  docker exec -it cb-lab cbq -u Administrator -P 123123 -s "SELECT name FROM \`travel-sample\`.inventory.hotel WHERE city = 'Dublin';"
+  365  docker exec -it cb-lab cbq -u Administrator -p 123123 -s "SELECT name FROM \`travel-sample\`.inventory.hotel WHERE city = 'Dublin';"
+  366  INSERT INTO `travel-sample`.inventory.hotel (KEY, VALUE)
+  367  VALUES (
+  368  "hotel_galway_01",
+  369  { "type": "hotel",; "name": "Eyre Square Boutique",; "city": "Galway",; "country": "Ireland",; "rating": 4.6,; "amenities": ["WiFi", "Bar"]; }
+  370  )
+  371  RETURNING *;
+  372  docker rm -f cb-lab
+  373  cd year
+  374  ls
+  375  mkdir revision 
+  376  cd revision
+  377  clear
+  378  mkdir week2
+  379  cd week2
+  380  clear
+  381  cd ..
+  382  mkdir week1
+  383  cd week1
+  384  clear
+  385  ls -al
+  386  ls
+  387  git init -b main
+  388  ls
+  389  nano hellow.sh
+  390  git add hellow.sh
+  391  git commit hellow.sh
+  392  git remote add origin git@github.com:x00221717-wq/revision1.git
+  393  git commit -m "first revision commit"
+  394  git push -u origin main
+  395  nano hellow.sh
+  396  git add .
+  397  git commit -m "second revision commit"
+  398  git push
+  399  cd ..
+  400  cd week2
+  401  clear
+  402  git init
+  403  git pull https://github.com/x00221717-wq/revision1
+  404  ls
+  405  nano hellow.sh
+  406  git add hellow.sh
+  407  git commit -m "week2 revision commit number 1"
+  408  git push
+  409  git remote add origin git@github.com:x00221717-wq/revision1.git
+  410  git push
+  411  git init -b main
+  412  git remote add origin git@github.com:x00221717-wq/revision1.git
+  413  git push
+  414  git remote -v
+  415  git push
+  416  git push -u origin main
+  417  clear
+  418  git tag -a ver1
+  419  git log --oneline
+  420  git log
+  421  git log --oneline --graph --all
+  422  git tag -a 7660
+  423  git tag -a ver1 7660
+  424  git tag -a ver1 7660 -m "first tag"
+  425  git tag -a ver2 8572 -m "second tag"
+  426  git tag -a ver3 7f8e -m "third tag"
+  427  git log
+  428  git push -u origin main
+  429  git push origin --tags
+  430  mkdir week2tag; cd week2tag
+  431  git init
+  432  git remote add origin https://github.com/x00221717-wq/revision1.git
+  433  git tags
+  434  git fetch --tags
+  435  git fetch origin tag ver1
+  436  git checkout -b tag-test ver1
+  437  nano hellow.sh
+  438  git add .
+  439  git commit .
+  440  git commit -m "first tags commit"
+  441  git push -u origin tag-test
+  442  cd ..
+  443  mkdir week3; cd week3
+  444  git clone https://github.com/x00221717-wq/revision1
+  445  git switch -c CR101
+  446  git init 
+  447  git switch -c CR101
+  448  nano cr1010.sh
+  449  git add cr101.sh; git commit -m "first week3 commit"
+  450  git add .
+  451  git add cr101
+  452  git add cr101.sh
+  453  ls
+  454  git add cr1010.sh
+  455  git commit -m "first week3 commit"
+  456  git push origin CR101
+  457  git push origin CR1010
+  458  git push
+  459  git push -u origin CR1010
+  460  cd ..
+  461  cd week3
+  462  git branch -d CR101
+  463  cd ..
+  464  rmdir week3
+  465  cd week3
+  466  ls
+  467  git switch -c CR102
+  468  nano hellow.sh
+  469  nano cr102.sh
+  470  git add cr102.sh;git commit -m cr102.sh -m "cr102"
+  471  git push origin CR102
+  472  git remote -v
+  473  git push origin CR102
+  474  git remote add origin https://github.com/x00221717-wq/revision1 
+  475  git push origin CR102
+  476  git switch CR101
+  477  git remote add origin https://github.com/x00221717-wq/revision1 
+  478  ls
+  479  git add cr1010.sh;git commit -m cr1010.sh -m "cr1010"
+  480  git push origin CR101
+  481  git pull origin main
+  482  git checkout main
+  483  git merge origin/CR102
+  484  git push -u origin main
+  485  cd ..
+  486  mkdir week4; cd week4
+  487  clear
+  488  cd year
+  489  cd devops
+  490  cd revision
+  491  ls
+  492  cd ..
+  493  ls
+  494  cd revision
+  495  clear
+  496  ls
+  497  mkdir week6
+  498  cd week6
+  499  clear
+  500  gh repo create lab6 --public
+  501  cd year
+  502  cd devops
+  503  clear
+  504  ls
+  505  mkdir CA1; cd CA1
+  506  mkdir CA1;cd CA1
+  507  cd ..
+  508  rmdir CA1
+  509  cd ..
+  510  mkdir CA2;cd CA2
+  511  clear
+  512  git init
+  513  git clone https://pearse1104/DevOpsCA2q1
+  514  git clone https:pearse1104/DevOpsCA2q1
+  515  git clone https://pearse1104/DevOpsCA2q1.git
+  516  gh auth status
+  517  git clone https://pearse1104/DevOpsCA2q1.git
+  518  git clone pearse1104/DevOpsCA2q1.git
+  519  git clone https://pearse1104/DevOpsCA2q1.git/
+  520  git clone https:/pearse1104/DevOpsCA2q1.git
+  521  git clone https://pearse1104/DevOpsCA2q1
+  522  git clone https:/pearse1104/DevOpsCA2q1.git
+  523  git clone --public  https:/pearse1104/DevOpsCA2q1.git
+  524  clear
+  525  git clone --public  https:/pearse1104/DevOpsCA2q1.git
+  526  clear
+  527  git clone https:/pearse1104/DevOpsCA2q1.git
+  528  git clone https://pearse1104/DevOpsCA2q1.git
+  529  git clone http://pearse1104/DevOpsCA2q1.git
+  530  git clone https://pearse1104/DevOpsCA2q1.git
+  531  git clone https://x00221717-wq/pearse1104/DevOpsCA2q1.git
+  532  git clone https://github.com/x00221717-wq/CA2/pearse1104/DevOpsCA2q1
+  533  git clone https://github.com/x00221717-wq/CA2/pearse1104/DevOpsCA2q1.git
+  534  ls
+  535  git clone https://pearse1104/DevOpsCA2q1.git
+  536  git clone https://github.com/x00221717-wq/pearse1104-DevOpsCA2q1
+  537  ls
+  538  git clone https://pearse1104/DevOpsCA2q1.git
+  539  git clone https://github.com/pearse1104/devopsca2q1
+  540  ls
+  541  cd devopsca2q1
+  542  ls
+  543  git add .
+  544  git commit -m "the first commit of CA2"
+  545  git remote -v
+  546  git push -u origin main
+  547  git remote add origin https://github.com/x00221717-wq/DevopsCA2q1
+  548  git push
+  549  git clone https://github.com/x00221717-wq/DevopsCA2q1
+  550  ls
+  551  git add .
+  552  mv cicd.yml DevopsCA2q1
+  553  ls
+  554  mv index.html DevopsCA2q1
+  555  ls
+  556  cd DevopsCA2q1
+  557  lsd
+  558  ls
+  559  git add .
+  560  git commit -m "first CA2 commit"
+  561  git push
+  562  nano cicd.yml
+  563  git add cicd.yml
+  564  git commit -m "file edit second commit"
+  565  git push
+  566  nano index.html
+  567  nano cicd.yml
+  568  git add cicd.yml
+  569  git commit -m "file edit third commit"
+  570  git push
+  571  nano cicd.yml
+  572  whoami > Me.txt
+  573  history > History.txt
+  574  ls
+  575  git add .
+  576  git commit -m "final commit"
+  577  git push
+  578  ls
+  579  git push origin main
+  580  git push -u origin main
+  581  ls
+  582  nano Me.txt
+  583  nano History.txt
+  584  cd ..
+  585  git clone https://github.com/pearse1104/devopsca2q2
+  586  ls
+  587  cd devopsca2q2
+  588  l
+  589  ls
+  590  git clone https://github.com/x00221717-wq/DevopsCA2q2
+  591  ls
+  592  mv bash-ci.yaml DevopsCA2q2
+  593  mv bash-ci.yml DevopsCA2q2
+  594  ls
+  595  mv hello.sh DevopsCA2q2
+  596  ls
+  597  mv index.html DevopsCA2q2
+  598  ls
+  599  cd DevopsCA2q2
+  600  ls
+  601  git add .
+  602  git commit -m "first q2 commit"
+  603  git push
+  604  nano bash-ci.yml
+  605  nano index.html
+  606  nano bash-ci.yml
+  607  nano hello.sh
+  608  git add .
+  609  git commit -m "second q2 commit"
+  610  git push
+  611  ls
+  612  nano bash-ci.yml
+  613  git add .
+  614  git commit -m "third q2 commit"
+  615  git push
+  616  nano bash-ci.yml
+  617  git switch -c BASH-CI
+  618  git add .
+  619  git commit -m "first commit on branch bash-ci"
+  620  git push
+  621  git push -u origin main
+  622  git push
+  623  git push --set-upstream origin BASH-CI
+  624  whoami > Me.txt
+  625  history > History.txt
