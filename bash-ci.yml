@@ -1,4 +1,16 @@
 
+name: devops ca2 CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '**.html' # Only triggers if an HTML file is added or modified
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
 
 jobs:
   ci-bash:
